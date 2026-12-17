@@ -1,4 +1,4 @@
-name: Build apollo kernel
+name: Build LOS24 apollo 7.x kernel
 
 on:
   push:
@@ -33,10 +33,11 @@ jobs:
       - name: Upload kernel artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: apollo-kernel-sm8250-7.3.0
+          name: apollo-los24-linux7x
           path: |
+            out/boot-los24-7x.img
             out/Image
             out/Image.abl
-            out/*.dtb
+            out/sm8250-xiaomi-apollo.dtb
             out/modules.tar.gz
           if-no-files-found: error
