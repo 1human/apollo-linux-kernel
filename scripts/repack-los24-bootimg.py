@@ -112,8 +112,11 @@ def repack(info, kernel, ramdisk, dtb, cmdline_append, output):
     put_u32(header, 24, len(info["second"]))
     if info["header_version"] >= 1:
         put_u32(header, RECOVERY_SIZE_OFF, len(info["recovery_dtbo"]))
-        recovery_off = page + align(len(kernel), page) + align(len(ramdisk), page) + align(len(info["second"]), page)
-        put_u64(header, RECOVERY_OFFSET_OFF, recovery_off)
+        if info["recovery_dtbo"]:
+            recovery_off = page + align(len(kernel), page) + align(len(ramdisk), page) + align(len(info["second"]), page)
+            put_u64(header, RECOVERY_OFFSET_OFF, recovery_off)
+        else:
+            put_u64(header, RECOVERY_OFFSET_OFF, 0)
     if info["header_version"] >= 2:
         put_u32(header, DTB_SIZE_OFF, len(dtb))
         put_u64(header, DTB_ADDR_OFF, info["dtb_addr"])
