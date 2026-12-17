@@ -1,0 +1,38 @@
+name: Build apollo kernel
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld flex bison libssl-dev libelf-dev bc cpio rsync device-tree-compiler xz-utils zstd
+
+      - name: Build kernel
+        run: ./scripts/build-kernel.sh
+
+      - name: Report artifact sizes
+        run: du -h out/*
+
+      - name: Upload kernel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: apollo-kernel-sm8250-7.3.0
+          path: |
+            out/Image
+            out/Image.abl
+            out/*.dtb
+            out/modules.tar.gz
+          if-no-files-found: error
