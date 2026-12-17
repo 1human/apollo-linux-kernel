@@ -41,7 +41,7 @@ scripts/     应用补丁、编译内核、产出制品的脚本
 
 脚本会：
 
-1. 拉取 `v7.4-rc7` 内核源码；
+1. 拉取 postmarketOS SM8250 fork 的 `sm8250-7.3.0` 内核源码；
 2. 按序应用 `patches/000*.patch`；
 3. 复制 apollo 设备树、面板驱动和调制解调器驱动；
 4. 使用 `config-postmarketos-qcom-sm8250.aarch64` 生成 `.config`；
