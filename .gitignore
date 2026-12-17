@@ -2,3 +2,5 @@
 out/
 *.rej
 *.orig
+__pycache__/
+*.pyc
