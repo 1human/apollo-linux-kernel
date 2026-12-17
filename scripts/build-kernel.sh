@@ -13,9 +13,13 @@ apt_get() {
 	if command -v sudo >/dev/null 2>&1; then sudo apt-get "$@"; else apt-get "$@"; fi
 }
 
-if ! command -v clang >/dev/null 2>&1 || ! command -v lld >/dev/null 2>&1; then
+missing_tool=0
+for tool in clang lld llvm-readelf llvm-nm llvm-objcopy flex bison; do
+	command -v "$tool" >/dev/null 2>&1 || missing_tool=1
+done
+if [ "$missing_tool" -eq 1 ]; then
 	apt_get update
-	apt_get install -y clang lld flex bison libssl-dev libelf-dev bc cpio rsync device-tree-compiler xz-utils zstd
+	apt_get install -y clang lld llvm flex bison libssl-dev libelf-dev bc cpio rsync device-tree-compiler xz-utils zstd
 fi
 
 mkdir -p "$WORK" "$OUT"

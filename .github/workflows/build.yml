@@ -22,7 +22,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld flex bison libssl-dev libelf-dev bc cpio rsync device-tree-compiler xz-utils zstd
+          sudo apt-get install -y clang lld llvm flex bison libssl-dev libelf-dev bc cpio rsync device-tree-compiler xz-utils zstd
 
       - name: Build kernel
         run: bash ./scripts/build-kernel.sh
