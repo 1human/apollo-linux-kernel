@@ -36,7 +36,7 @@ scripts/     应用补丁、编译内核、产出制品的脚本
 需要 Linux 环境、clang/lld、flex、bison、libssl-dev、libelf-dev、bc、dtc 等。Windows 本机无交叉编译器且 WSL 被禁用时，请直接推送到 GitHub 由 Actions 编译。
 
 ```sh
-./scripts/build-kernel.sh
+bash ./scripts/build-kernel.sh
 ```
 
 脚本会：
